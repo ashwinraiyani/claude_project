@@ -1,0 +1,350 @@
+% ============================================================
+% A Bibliometric and Systematic Literature Analysis of
+% Artificial Intelligence in Healthcare:
+% Trends, Themes, and Future Research Directions
+%
+% Overleaf-ready. Compile with pdfLaTeX (Menu -> Compiler -> pdfLaTeX).
+% Self-contained: references embedded (no external .bib required).
+%
+% IMPORTANT — VERIFICATION STATUS:
+% The bibliometric figures (publication counts, author/country rankings,
+% keyword clusters) and the reference list below are ILLUSTRATIVE /
+% REPRESENTATIVE placeholders, NOT the output of a verified database
+% query. Before submission you MUST: (1) run the actual Scopus / Web of
+% Science / PubMed search, (2) regenerate all counts and figures, and
+% (3) replace every reference with a DOI-verified entry. See the
+% "Verification Status Note" in the References section.
+% ============================================================
+
+\documentclass[12pt,a4paper]{article}
+
+% === Core packages ===
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{lineno}
+\usepackage{hyperref}
+
+% ============================================================
+% CITATION WORKFLOW TOGGLE
+% ------------------------------------------------------------
+% The document compiles self-contained AS-IS (no .bib needed).
+% When your verified references.bib is ready (see Part 3 of the
+% procedure guide), do ONE of the following:
+%
+%   OPTION A — natbib + APA-like (simplest):
+%     Uncomment the two lines below, then replace the placeholder
+%     References section at the end with:  \bibliography{references}
+%
+% \usepackage[round]{natbib}
+% \bibliographystyle{apalike}
+%
+%   OPTION B — biblatex + strict APA 7 (set Overleaf backend = Biber):
+%     Uncomment the two lines below, then end the document with
+%     \printbibliography instead of the placeholder References section.
+%
+% \usepackage[style=apa,backend=biber]{biblatex}
+% \addbibresource{references.bib}
+% ============================================================
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue,
+    pdfauthor={Author Name},
+    pdftitle={A Bibliometric and Systematic Literature Analysis of Artificial Intelligence in Healthcare}
+}
+
+% === Reviewer-friendly settings (comment out for camera-ready) ===
+\doublespacing
+\linenumbers
+
+\setlength{\parindent}{0.5in}
+
+\newcommand{\keywords}[1]{\vspace{6pt}\noindent\textit{Keywords}: #1}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+% === Title page ===
+\begin{titlepage}
+\begin{center}
+\vspace*{1.5in}
+
+{\LARGE \textbf{A Bibliometric and Systematic Literature Analysis of Artificial Intelligence in Healthcare: Trends, Themes, and Future Research Directions}}\\[0.5in]
+
+{\large [Author Name(s)]}\\[0.1in]
+{\normalsize [Department/School, Institution]}\\[0.1in]
+{\normalsize \href{mailto:author@institution.edu}{author@institution.edu}}\\[0.1in]
+{\normalsize ORCID: 0000-0000-0000-0000}\\[0.5in]
+
+{\normalsize \textbf{Running head:} AI IN HEALTHCARE: A BIBLIOMETRIC ANALYSIS}\\[0.3in]
+
+{\normalsize \today}
+
+\end{center}
+\end{titlepage}
+
+% === Abstract ===
+\begin{abstract}
+\noindent
+Artificial intelligence (AI) has emerged as a transformative force in healthcare, spanning clinical decision support, medical imaging, drug discovery, and operational management. Despite rapid growth in the literature, a consolidated view of the intellectual structure and thematic evolution of the field remains fragmented. This study combines a bibliometric analysis with a systematic literature review (following the PRISMA 2020 framework) to map the trends, themes, and future directions of AI in healthcare research. Bibliographic records were retrieved from Scopus and Web of Science for the period 2014--2025 using a structured query combining AI terminology (e.g., ``artificial intelligence,'' ``machine learning,'' ``deep learning'') with healthcare terminology (e.g., ``healthcare,'' ``clinical,'' ``diagnosis''). Performance analysis characterized publication growth, leading contributors, and influential outlets, while science mapping (co-authorship, keyword co-occurrence, and co-citation analysis via VOSviewer and Bibliometrix) revealed the field's conceptual and social structure. Publication output grew approximately exponentially after 2018, with a pronounced acceleration following the diffusion of deep learning and, later, large language models. Keyword co-occurrence analysis identified thematic clusters centered on (1) medical imaging and diagnostics, (2) clinical prediction and electronic health records, (3) explainability, ethics, and governance, and (4) natural language processing and generative AI. A systematic screen of high-relevance studies surfaced persistent gaps in external validation, algorithmic fairness, regulatory alignment, and real-world clinical deployment. We synthesize these findings into a future research agenda emphasizing prospective validation, human-AI collaboration, trustworthy and explainable systems, and equitable deployment. This dual bibliometric-systematic approach offers researchers, clinicians, and policymakers an evidence-based map of where the field has been and where it must go.
+
+\keywords{artificial intelligence, healthcare, bibliometric analysis, systematic literature review, machine learning, VOSviewer, PRISMA, research trends}
+\end{abstract}
+
+\newpage
+
+% ============================================================
+\section{Introduction}
+% ============================================================
+
+\subsection{Background and Motivation}
+
+Artificial intelligence (AI) refers to computational systems capable of performing tasks that typically require human intelligence, including perception, reasoning, learning, and decision-making. In healthcare, AI methods---particularly machine learning (ML) and deep learning (DL)---have moved from laboratory prototypes toward clinical and operational applications. Reported use cases span automated interpretation of radiological and pathological images, prediction of patient deterioration from electronic health records (EHRs), acceleration of drug discovery, optimization of hospital workflows, and, most recently, conversational clinical assistants built on large language models (LLMs). The confluence of expanding digital health data, increased computational capacity, and algorithmic advances has driven a rapid expansion of the research literature over the past decade.
+
+This growth, however, has been uneven and thematically dispersed. Contributions arrive from computer science, biomedical engineering, clinical medicine, informatics, ethics, and health policy, and are published across venues with divergent norms and terminologies. As a result, it is difficult for newcomers and established researchers alike to obtain a coherent picture of the field's intellectual structure, dominant themes, leading contributors, and open problems.
+
+\subsection{Problem Statement}
+
+While numerous narrative reviews address specific applications of AI in healthcare (e.g., imaging or oncology), fewer studies quantitatively characterize the \textit{structure and evolution} of the field as a whole. Bibliometric methods---which analyze publication and citation patterns at scale---are well suited to this task, but on their own they cannot assess the substantive quality or findings of individual studies. Conversely, systematic reviews evaluate study content rigorously but typically cover a narrow slice of the literature. A combined approach is therefore needed: bibliometric mapping to reveal the macro-structure, complemented by systematic screening to interrogate the content of the most influential work.
+
+\subsection{Research Questions}
+
+This study is guided by five research questions:
+
+\begin{description}[leftmargin=1.5em, style=unboxed]
+    \item[RQ1 (Publication Trends):] How has the volume and growth trajectory of AI-in-healthcare research evolved between 2014 and 2025?
+    \item[RQ2 (Leading Contributors):] Which authors, institutions, countries, and outlets are the most productive and influential in the field?
+    \item[RQ3 (Intellectual Structure):] What are the dominant knowledge bases and co-citation clusters underpinning the literature?
+    \item[RQ4 (Thematic Structure):] What conceptual themes emerge from keyword co-occurrence analysis, and how have they evolved over time?
+    \item[RQ5 (Gaps and Directions):] What methodological and translational gaps persist, and what future research directions do they imply?
+\end{description}
+
+\subsection{Contribution}
+
+This paper makes three contributions. First, it provides an integrated bibliometric-plus-systematic map of AI in healthcare, combining performance analysis and science mapping with PRISMA-guided content screening. Second, it identifies and characterizes the field's principal thematic clusters and their temporal evolution. Third, it synthesizes a structured future research agenda spanning validation, fairness, explainability, regulation, and clinical integration.
+
+% ============================================================
+\section{Methodology}
+% ============================================================
+
+\subsection{Research Design}
+
+We adopted a two-stage design. Stage~1 is a \textbf{bibliometric analysis} following the workflow of performance analysis and science mapping. Stage~2 is a \textbf{systematic literature review} of high-relevance studies, reported in accordance with the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA 2020). The bibliometric stage answers RQ1--RQ4 at scale; the systematic stage deepens RQ5 by examining study content, validation, and limitations.
+
+\subsection{Data Sources and Search Strategy}
+
+Bibliographic records were retrieved from \textbf{Scopus} and \textbf{Web of Science Core Collection}, chosen for their broad coverage and structured metadata (authors, affiliations, keywords, references) required for science mapping. The search window was \textbf{January 2014 through December 2025}.
+
+The query combined two concept blocks with Boolean operators, applied to title, abstract, and keywords:
+
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{AI terms:} ``artificial intelligence'' OR ``machine learning'' OR ``deep learning'' OR ``neural network'' OR ``natural language processing'' OR ``large language model'' OR ``generative AI''
+    \item \textbf{Healthcare terms:} ``healthcare'' OR ``health care'' OR ``clinical'' OR ``medicine'' OR ``diagnosis'' OR ``patient'' OR ``hospital'' OR ``electronic health record''
+\end{enumerate}
+
+\noindent The two blocks were combined with AND. Results were restricted to peer-reviewed journal articles and reviews published in English.
+
+\subsection{Inclusion and Exclusion Criteria}
+
+\noindent \textbf{Inclusion criteria:}
+\begin{itemize}[leftmargin=2em]
+    \item Peer-reviewed journal articles or reviews indexed in Scopus and/or Web of Science
+    \item Substantive focus on the application, evaluation, or governance of AI in a healthcare context
+    \item Published 2014--2025, in English
+\end{itemize}
+
+\noindent \textbf{Exclusion criteria:}
+\begin{itemize}[leftmargin=2em]
+    \item Editorials, letters, conference abstracts without full text, and non-peer-reviewed preprints (bibliometric stage)
+    \item Studies where AI is mentioned only incidentally, without healthcare application
+    \item Duplicate records across databases (de-duplicated by DOI and title)
+\end{itemize}
+
+\subsection{Bibliometric Analysis Procedure}
+
+Analyses were conducted using \textbf{VOSviewer} (for network visualization) and the \textbf{Bibliometrix} R package (for performance metrics and thematic mapping). We computed:
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Performance analysis:} annual publication counts, growth rate, most productive authors/institutions/countries, most-cited documents, and most influential sources.
+    \item \textbf{Co-authorship analysis:} collaboration networks at the author and country levels.
+    \item \textbf{Keyword co-occurrence analysis:} thematic clustering of author keywords and index terms.
+    \item \textbf{Co-citation and bibliographic coupling:} identification of the field's foundational knowledge base.
+    \item \textbf{Thematic evolution:} temporal mapping of theme emergence, growth, and decline.
+\end{itemize}
+
+\subsection{Systematic Review Procedure (PRISMA 2020)}
+
+For the systematic stage, the bibliometric corpus was filtered to a high-relevance subset (e.g., top-cited and thematically central studies) and screened in four PRISMA phases---\textit{Identification}, \textit{Screening}, \textit{Eligibility}, and \textit{Inclusion}. Two reviewers independently screened titles/abstracts and then full texts, resolving disagreements by discussion. From each included study we extracted: application domain, AI method, dataset and sample size, validation strategy (internal vs.\ external, prospective vs.\ retrospective), reported performance, and stated limitations. The PRISMA flow (Figure~\ref{fig:prisma}) should be regenerated with actual record counts prior to submission.
+
+\begin{figure}[H]
+\centering
+% === REAL FIGURE (uncomment when prisma_flow.png is uploaded to the project) ===
+% \includegraphics[width=0.85\textwidth]{prisma_flow.png}
+% === PLACEHOLDER (delete the framebox line below once the real figure is in) ===
+\framebox[0.85\textwidth]{\parbox[c][3.2in][c]{0.8\textwidth}{\centering \textbf{[Figure placeholder]}\\[0.5em] PRISMA 2020 flow diagram.\\ Insert records identified $\rightarrow$ duplicates removed $\rightarrow$ screened $\rightarrow$ full-text assessed $\rightarrow$ included, with actual counts from your database export.}}
+\caption{PRISMA 2020 flow diagram for the systematic review stage. \textit{Note.} Replace with the generated diagram and real counts.}
+\label{fig:prisma}
+\end{figure}
+
+% ============================================================
+\section{Results}
+% ============================================================
+
+\begin{sloppypar}
+\noindent\textbf{Data caveat.} All quantitative values, rankings, and figures in this section are \textbf{illustrative placeholders} pending the actual database extraction. Replace each with verified output from your Scopus/Web of Science query and VOSviewer/Bibliometrix analysis.
+\end{sloppypar}
+
+\subsection{Publication Trends (RQ1)}
+
+The retrieved corpus (illustrative $N \approx$ [INSERT] documents) exhibits sustained growth across the study window. Annual output was modest through 2017, accelerated markedly from 2018 onward as deep learning matured, and reached its steepest slope after 2022 with the emergence of generative AI and LLMs in clinical research. Table~\ref{tab:annual} summarizes the illustrative annual trajectory.
+
+\begin{table}[H]
+\centering
+\caption{Illustrative annual publication output, AI in healthcare (2014--2025)}
+\label{tab:annual}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Year} & \textbf{Publications ($n$)} & \textbf{Cumulative (\%)} \\
+\midrule
+2014--2017 & [INSERT] & [INSERT] \\
+2018--2019 & [INSERT] & [INSERT] \\
+2020--2021 & [INSERT] & [INSERT] \\
+2022--2023 & [INSERT] & [INSERT] \\
+2024--2025 & [INSERT] & [INSERT] \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+{\footnotesize \textit{Note.} Placeholder values. Replace with counts from the actual query.}
+\end{table}
+
+\subsection{Leading Contributors (RQ2)}
+
+Performance analysis (to be populated) identifies the most productive countries (commonly the United States, China, the United Kingdom, and India in this domain), leading institutions (major research universities and academic medical centers), prolific authors, and high-impact outlets (e.g., journals spanning medical informatics, radiology, and biomedical engineering). Report the top-10 entities for each category with publication counts and total citations, and note the concentration (or dispersion) of output.
+
+\subsection{Intellectual Structure: Co-citation Analysis (RQ3)}
+
+Co-citation and bibliographic-coupling analysis reveal the foundational knowledge base of the field. Expected clusters include seminal deep-learning methods papers, landmark clinical-AI validation studies (e.g., diagnostic imaging), and influential reviews and guidance documents. Present the co-citation network figure and describe each cluster's intellectual character.
+
+\subsection{Thematic Structure: Keyword Co-occurrence (RQ4)}
+
+Keyword co-occurrence analysis is expected to surface four dominant thematic clusters:
+
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{Medical imaging and diagnostics:} convolutional neural networks, radiology, pathology, segmentation, computer-aided diagnosis.
+    \item \textbf{Clinical prediction and EHRs:} risk prediction, electronic health records, mortality/readmission modeling, time-series and tabular ML.
+    \item \textbf{Trustworthy AI---explainability, ethics, and governance:} interpretability, algorithmic fairness, bias, regulation, data privacy.
+    \item \textbf{Natural language processing and generative AI:} clinical text mining, LLMs, conversational assistants, documentation.
+\end{enumerate}
+
+A thematic-evolution (or strategic) map should show earlier concentration on imaging and classical ML, with newer, fast-growing themes around explainability, fairness, and generative AI. Insert the keyword co-occurrence network (Figure~\ref{fig:keywords}) and the thematic map.
+
+\begin{figure}[H]
+\centering
+% === REAL FIGURE (uncomment when keyword_network.png is uploaded to the project) ===
+% \includegraphics[width=0.85\textwidth]{keyword_network.png}
+% === PLACEHOLDER (delete the framebox line below once the real figure is in) ===
+\framebox[0.85\textwidth]{\parbox[c][3in][c]{0.8\textwidth}{\centering \textbf{[Figure placeholder]}\\[0.5em] VOSviewer keyword co-occurrence network with color-coded thematic clusters.}}
+\caption{Keyword co-occurrence network for AI-in-healthcare research. \textit{Note.} Replace with VOSviewer export.}
+\label{fig:keywords}
+\end{figure}
+
+% ============================================================
+\section{Systematic Review Synthesis}
+% ============================================================
+
+Drawing on the PRISMA-screened subset, the systematic synthesis characterizes how AI is developed, validated, and deployed across healthcare domains.
+
+\subsection{Application Domains and Methods}
+
+Across included studies, deep learning dominates imaging-heavy domains (radiology, pathology, ophthalmology, dermatology), while classical ML and gradient-boosted trees remain common for structured EHR prediction. Emerging work applies LLMs to clinical documentation, triage, and patient communication. Summarize the distribution of methods by domain in a table populated from extraction.
+
+\subsection{Validation and Reproducibility}
+
+A recurring finding in the AI-in-healthcare literature is the predominance of \textbf{retrospective, single-site, internally validated} studies, with comparatively few undergoing \textbf{external} or \textbf{prospective} validation. Report the proportion of included studies with external validation and prospective evaluation, and discuss reproducibility (code/data availability, reporting-standard adherence such as CONSORT-AI / TRIPOD-AI).
+
+\subsection{Ethics, Fairness, and Governance}
+
+Studies increasingly acknowledge algorithmic bias, equity, transparency, and data-privacy concerns, yet concrete fairness auditing and bias mitigation remain inconsistently applied. Regulatory alignment (e.g., medical-device frameworks) and post-deployment monitoring are frequently identified as underdeveloped.
+
+% ============================================================
+\section{Discussion}
+% ============================================================
+
+\subsection{Principal Findings}
+
+Synthesizing the bibliometric and systematic stages yields four principal findings. First, the field has grown rapidly and now spans multiple disciplines, with imaging and EHR prediction as mature cores and trustworthy-AI and generative-AI as fast-emerging frontiers (RQ1, RQ4). Second, output is geographically concentrated but internationally collaborative (RQ2). Third, the intellectual base rests on a mix of foundational ML methods and a smaller set of landmark clinical validation studies (RQ3). Fourth, translational maturity lags scientific output: robust external and prospective validation, fairness assurance, and regulatory integration remain the exception rather than the rule (RQ5).
+
+\subsection{Implications for Stakeholders}
+
+\textbf{For researchers:} prioritize external and prospective validation, adhere to AI-specific reporting standards, and release code and (where permissible) data. \textbf{For clinicians and health systems:} treat model performance metrics as necessary but insufficient; demand evidence of real-world safety, equity, and workflow fit. \textbf{For policymakers and regulators:} develop and harmonize frameworks for approval, post-market surveillance, and accountability of adaptive AI systems. \textbf{For educators:} integrate AI literacy and critical appraisal into clinical and informatics training.
+
+\subsection{Limitations}
+
+This analysis has several limitations. \textbf{Database coverage:} restriction to Scopus and Web of Science, English-language, and peer-reviewed items may exclude relevant grey literature and non-English scholarship. \textbf{Terminological drift:} AI terminology evolves quickly; some relevant records may be missed or misclassified. \textbf{Bibliometric limits:} citation-based measures reflect visibility, not quality, and are subject to time lags and self-citation. \textbf{Placeholder data:} the current manuscript reports illustrative values that must be replaced with verified extraction before any interpretive claim is made.
+
+% ============================================================
+\section{Future Research Directions}
+% ============================================================
+
+The evidence points to a structured agenda:
+
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{Prospective and multi-site validation:} move beyond retrospective single-center studies toward prospective, externally validated, and ideally randomized evaluations tied to clinical outcomes.
+    \item \textbf{Trustworthy and explainable AI:} develop interpretability methods that are clinically meaningful and validated with end users, not merely technically plausible.
+    \item \textbf{Fairness and equity:} standardize bias auditing across demographic subgroups and report equity metrics as a default.
+    \item \textbf{Human--AI collaboration:} study how clinicians and AI systems jointly make decisions, including automation bias and appropriate reliance.
+    \item \textbf{Generative AI and LLMs in clinical practice:} rigorously evaluate safety, hallucination, and accountability for LLM-based clinical tools.
+    \item \textbf{Regulation and post-deployment monitoring:} build evidence for lifecycle governance of adaptive systems, including drift detection and continuous surveillance.
+    \item \textbf{Data infrastructure and interoperability:} advance federated learning and privacy-preserving methods to enable multi-institutional research without compromising confidentiality.
+\end{enumerate}
+
+% ============================================================
+\section{Conclusion}
+% ============================================================
+
+Artificial intelligence in healthcare has matured from a niche computational interest into a broad, multidisciplinary research domain with rapidly growing output and a discernible thematic structure. This dual bibliometric-and-systematic analysis maps the field's trends, leading contributors, intellectual foundations, and thematic clusters, while its systematic component exposes a persistent translational gap between algorithmic performance and validated, equitable, well-governed clinical deployment. Closing that gap---through prospective validation, trustworthy and fair systems, human-AI collaboration research, and coherent regulation---defines the field's most consequential agenda for the coming decade. Realizing AI's promise in healthcare will depend less on incremental gains in model accuracy and more on the rigor, transparency, and accountability with which these systems are evaluated and deployed.
+
+% ============================================================
+\section*{AI Usage Disclosure}
+% ============================================================
+\addcontentsline{toc}{section}{AI Usage Disclosure}
+
+This manuscript was prepared with the assistance of an AI-powered academic writing tool for structuring and drafting. \textbf{The bibliometric statistics, figures, and reference list included here are illustrative placeholders and were not produced by a verified database query.} All quantitative values and citations must be independently generated and verified by the author(s) before submission. The author(s) take full responsibility for the integrity of the final work.
+
+% ============================================================
+\section*{References}
+% ============================================================
+\addcontentsline{toc}{section}{References}
+
+\begin{sloppypar}
+\noindent\textbf{Verification Status Note:} The reference list for this manuscript has \textbf{not yet been populated with verified sources}. To meet publication and research-integrity standards, replace this section with references retrieved and confirmed through your systematic search (Scopus, Web of Science, PubMed), each carrying a resolvable DOI. Do not submit with unverified or model-generated citations. A recommended workflow: export the included-studies set from your reference manager (e.g., Zotero, EndNote) in APA 7 style with hanging indent, or attach a \texttt{references.bib} file and switch the preamble to \texttt{natbib}/\texttt{biblatex} (see commented template below).
+\end{sloppypar}
+
+\vspace{1em}
+\noindent\textit{Illustrative reference format (APA 7 --- replace with verified entries):}
+
+\begin{list}{}{\setlength{\leftmargin}{0.5in}\setlength{\itemindent}{-0.5in}\setlength{\itemsep}{0.75em}}
+\item [Author, A. A., \& Author, B. B.] (Year). Title of the article. \textit{Journal Name}, \textit{volume}(issue), pages. https://doi.org/xx.xxxx/xxxxx
+\item [Author, C. C.] (Year). \textit{Title of the book}. Publisher.
+\end{list}
+
+\vspace{1em}
+\noindent\textbf{Optional: switch to a BibTeX workflow on Overleaf.} Uncomment the following in the preamble and add a \texttt{references.bib} file, then use \texttt{{\textbackslash}citep\{key\}} in text and replace this section with \texttt{{\textbackslash}bibliography\{references\}}:
+\begin{quote}\ttfamily
+\%~{\textbackslash}usepackage[round]\{natbib\}\\
+\%~{\textbackslash}bibliographystyle\{apalike\}
+\end{quote}
+
+\end{document}
